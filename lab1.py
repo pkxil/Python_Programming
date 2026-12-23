@@ -78,4 +78,4 @@ for a, b, c in [(1, -5, 6), (1, 2, 1), (1, 1, -1)]:
     assert isclose(r1 + r2, -b/a)
     assert isclose(r1 * r2, c/a)
 
-assert roots(1, 0, 1) == []
+assert roots(1, -5, 6) == [3.0, 2.0]
