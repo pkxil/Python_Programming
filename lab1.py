@@ -43,15 +43,15 @@ def union_count_fast(n):
     return count
 
 def roots(a, b, c):
-    r_disc = (b**2) - (4*a*c)
+    if a != 0: 
+        r_disc = (b**2) - (4*a*c)
 
-    if r_disc > 0:
-        r1 = (-b + sqrt(r_disc)) / (2*a)
-        r2 = (-b - sqrt(r_disc)) / (2*a)
-        return r1, r2
-    elif r_disc == 0:
-        root = -b / (2*a)
-        return root
+        if r_disc >= 0:
+            r1 = (-b + sqrt(r_disc)) / (2*a)
+            r2 = (-b - sqrt(r_disc)) / (2*a)
+            return [r1, r2]
+        else:
+            return []
     else:
         return []
 
@@ -68,8 +68,14 @@ print("all match")
 count = sum(1 for n in range(1, 101) if is_prime(n)) # is_prime check
 assert count == 25
 
-assert union_count_slow(10) == union_count_fast(10) # union count check
+assert union_count_slow(1000) == union_count_fast(1000) # union count check
 
+# roots check
 print(roots(1, -5, 6))
 
-# r1, r2 = roots(1, -5, 6)
+for a, b, c in [(1, -5, 6), (1, 2, 1), (1, 1, -1)]:
+    r1, r2 = roots(a, b, c)
+    assert isclose(r1 + r2, -b/a)
+    assert isclose(r1 * r2, c/a)
+
+assert roots(1, 0, 1) == []
